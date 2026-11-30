@@ -105,3 +105,5 @@ Der Auftakt ergänzt eine Hausansicht der Spiegelgasse 12 (rechts mit Erker, aus
 ## Erbsendiät und Planted (30. November 2026)
 
 Ein Gegenwartsvergleich in der Erbsendiät-Einheit stellt Woyzecks einseitige Versuchskost dem Lebensmittel planted.chicken Nature (CH: planted.geschnetzeltes Nature) gegenüber. Die Tabelle unterscheidet Nahrung, Forschungsgegenstand und Entscheidungsmacht; die Diskussionsfrage führt zum Dramentext zurück. Zutaten und Extrusion sind anhand der aktuellen Herstellerseiten https://eatplanted.com/products/planted-chicken-natur und https://eatplanted.com/pages/production-science belegt. Die Übertragung ist als Deutungsangebot ausgewiesen und vermeidet eine Gleichsetzung der Versuchskost mit Fleischersatz.
+
+Der Planted-Vergleich enthält ein lokales Produktfoto als Serviervorschlag mit Quellenangabe «Planted Foods AG», Bildbeschreibung und Vergrösserungslink. Original: https://eatplanted.com/cdn/shop/files/chicken-nature-close-up.jpg?v=1747135663, von der offiziellen Produktseite abgerufen am 30. November 2026; lokal unter `public/woyzeck/assets/planted-chicken-nature.jpg`.
