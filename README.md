@@ -101,3 +101,7 @@ Das vom Nutzer gewünschte Büchnerportal wurde verlinkt, war bei der Prüfung j
 ## Biografische Bildquellen (30. November 2026)
 
 Der Auftakt ergänzt eine Hausansicht der Spiegelgasse 12 (rechts mit Erker, aus Peter Brunners «Danke den Wörtlichnehmern») und die Gedenktafel (Foto Clarissa Höschel, Xlibris). In «Exil & Zürich» stehen das Porträt Wilhelmine Jaeglés direkt aus dem Büchnerportal (Bleistiftzeichnung um 1830, nach Paul Wiegler, 1930), ein knapper Hinweis zu Goddelau/Darmstadt und der historische Steckbrief vom 13. Juni 1835 (Georgi, gemeinfrei, Wikimedia Commons). Alle vier neuen Bilder liegen unverändert lokal, mit Bildbeschreibung, sichtbarem Quellenlink und einer Vergrösserung über den Bildlink. Einordnung des Steckbriefs nach Patrick Fischers «Georg B.» auf Zurichstories; Kindheit und Schulzeit nach der Zeittafel des Büchnerportals. Das Portal war direkt per HTTP erreichbar.
+
+## Erbsendiät und Planted (30. November 2026)
+
+Ein Gegenwartsvergleich in der Erbsendiät-Einheit stellt Woyzecks einseitige Versuchskost dem Lebensmittel planted.chicken Nature (CH: planted.geschnetzeltes Nature) gegenüber. Die Tabelle unterscheidet Nahrung, Forschungsgegenstand und Entscheidungsmacht; die Diskussionsfrage führt zum Dramentext zurück. Zutaten und Extrusion sind anhand der aktuellen Herstellerseiten https://eatplanted.com/products/planted-chicken-natur und https://eatplanted.com/pages/production-science belegt. Die Übertragung ist als Deutungsangebot ausgewiesen und vermeidet eine Gleichsetzung der Versuchskost mit Fleischersatz.
