@@ -26,6 +26,7 @@ function persistWorkshop() {
     localStorage.setItem('woyzeckVersions',JSON.stringify(versions));
     localStorage.setItem('woyzeckTransitionNotes',JSON.stringify(transitionNotes));
     localStorage.setItem('woyzeckMontageArguments',JSON.stringify(montageArguments));
+    localStorage.setItem('woyzeckSceneEvidence',JSON.stringify(sceneEvidence));
     document.querySelector('#saveStatus').textContent = 'Lokal in diesem Browser gespeichert';
   } catch {
     document.querySelector('#saveStatus').textContent = 'Speichern nicht möglich – bitte exportieren';
@@ -202,11 +203,12 @@ function exportPortfolio(){
       lines.push(`Fassung ${side}: ${transitionLabel(edge)}`, transitionNotes[context]?.[key] || 'Noch offen', '');
     }));
   }
+  if (sceneEvidence.length) {lines.push('', 'MEINE MARKIERTEN TEXTSTELLEN');sceneEvidence.forEach(entry=>lines.push(sceneEvidenceCitation(entry),''));}
   downloadFile('woyzeck-notizen.txt',lines.join('\n'),'text/plain;charset=utf-8');message('Notizen heruntergeladen.');
 }
 document.querySelector('#journalExportBtn').addEventListener('click',exportPortfolio);
 document.querySelector('#backupBtn').addEventListener('click',()=>{
-  downloadFile('woyzeck-sicherung.json',JSON.stringify({format:'woyzeck-workshop-v1',journal,versions,transitionNotes,montageArguments,build,notes:notesInput.value},null,2),'application/json');message('Sicherung heruntergeladen.');
+  downloadFile('woyzeck-sicherung.json',JSON.stringify({format:'woyzeck-workshop-v1',journal,versions,transitionNotes,montageArguments,sceneEvidence,build,notes:notesInput.value},null,2),'application/json');message('Sicherung heruntergeladen.');
 });
 document.querySelector('#restoreInput').addEventListener('change',async event=>{
   const file=event.target.files[0];if(!file)return;
@@ -217,6 +219,7 @@ document.querySelector('#restoreInput').addEventListener('change',async event=>{
     const nextVersions={A:cleanVersion(data.versions.A),B:cleanVersion(data.versions.B)};
     if((data.versions.A&&!nextVersions.A)||(data.versions.B&&!nextVersions.B))throw Error('Ungültige Fassungen');
     if(!confirm('Diese Sicherung ersetzt deine Notizen, deine Fassungen A und B und die aktuelle Montage. Fortfahren?'))return;
+    sceneEvidence=cleanSceneEvidence(data.sceneEvidence);document.dispatchEvent(new Event("sceneevidencerestore"));
     journal=cleanJournal(data.journal);versions=nextVersions;transitionNotes=cleanTransitionNotes(data.transitionNotes);montageArguments=cleanMontageArguments(data.montageArguments);readingRevealedFor=null;build=[...data.build];notesInput.value=data.notes;
     localStorage.setItem('woyzeckNotes',data.notes);saveBuild();persistWorkshop();restoreJournalFields();renderBuild();renderVersions();document.dispatchEvent(new Event("manuscriptrestore"));message('Sicherung eingelesen.');
   }catch{message('Diese Datei ist keine gültige Woyzeck-Sicherung. Dein Arbeitsstand bleibt erhalten.');}

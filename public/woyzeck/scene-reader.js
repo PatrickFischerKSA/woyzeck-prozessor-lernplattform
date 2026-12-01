@@ -11,6 +11,11 @@
   const add = document.querySelector('#addSceneFromReader');
   const previous = document.querySelector('#previousSceneText');
   const next = document.querySelector('#nextSceneText');
+  let selectedEvidence = null;
+  const selectionStatus = document.querySelector('#sceneSelectionStatus');
+  const evidenceStatus = document.querySelector('#sceneEvidenceStatus');
+  const markSelection = document.querySelector('#markSceneSelection');
+  const useSelection = document.querySelector('#useSceneSelection');
   let current = 1, order = [], opener, readingContext = 'material', orderLabel = 'Materialauswahl';
   for (const scene of scenes) {
     const option = document.createElement('option');
@@ -43,12 +48,93 @@
         const original = document.createElement('div');original.className = 'reader-original';
         // HTML is generated locally from the edition's text nodes through an escaping whitelist.
         original.innerHTML = segment.html;
+        original.dataset.ref = ref;original.dataset.page = segment.page;
         page.append(label,original);section.append(page);
       }
       text.append(section);
     }
+    selectedEvidence = null;updateSelectionControls();renderEvidence();
     body.scrollTop = 0;
   }
+  function updateSelectionControls() {
+    markSelection.disabled = !selectedEvidence;
+    useSelection.disabled = !selectedEvidence || !build.length;
+    markSelection.textContent = selectedEvidence && sceneEvidence.some(entry=>sceneEvidenceKey(entry)===sceneEvidenceKey(selectedEvidence)) ? 'Textstelle ist markiert' : 'Textstelle markieren';
+    selectionStatus.textContent = selectedEvidence ? `Ausgewählt: «${selectedEvidence.quote}»` : 'Wähle im Originaltext eine Stelle mit der Maus oder per Tastatur aus.';
+    evidenceStatus.textContent = build.length ? '' : 'Füge zuerst eine Szene zu deiner Fassung hinzu, um Belege in deine Deutung zu übernehmen. Markieren ist bereits möglich.';
+  }
+  function captureSelection() {
+    if (!dialog.open) return;
+    const selection = window.getSelection();
+    if (!selection.rangeCount || selection.isCollapsed) return;
+    const range = selection.getRangeAt(0);
+    const originals = [...text.querySelectorAll('.reader-original')];
+    if (!originals.some(el=>el.contains(range.startContainer)) || !originals.some(el=>el.contains(range.endContainer))) return;
+    const parts = [], quotes = [];
+    for (const original of originals) {
+      if (!range.intersectsNode(original)) continue;
+      const fragment = document.createRange();fragment.selectNodeContents(original);
+      if (original.contains(range.startContainer)) fragment.setStart(range.startContainer,range.startOffset);
+      if (original.contains(range.endContainer)) fragment.setEnd(range.endContainer,range.endOffset);
+      const prefix = document.createRange();prefix.selectNodeContents(original);prefix.setEnd(fragment.startContainer,fragment.startOffset);
+      const quote = fragment.toString();if (!quote.length) continue;
+      parts.push({ref:original.dataset.ref,page:Number(original.dataset.page),start:prefix.toString().length,end:prefix.toString().length+quote.length});quotes.push(quote);
+    }
+    const quote = quotes.join('\n').trim();
+    if (!quote) return;
+    if (quote.length>12000) {selectedEvidence=null;updateSelectionControls();selectionStatus.textContent='Wähle eine kürzere Textstelle (höchstens 12 000 Zeichen).';return;}
+    selectedEvidence={card:current,variant:Number(variant.value),parts,quote};updateSelectionControls();
+  }
+  function highlightEvidence() {
+    for (const original of text.querySelectorAll('.reader-original')) {
+      original.querySelectorAll('mark').forEach(mark=>mark.replaceWith(...mark.childNodes));original.normalize();
+      const intervals=sceneEvidence.filter(entry=>entry.card===current && entry.variant===Number(variant.value)).flatMap(entry=>entry.parts).filter(part=>part.ref===original.dataset.ref && part.page===Number(original.dataset.page));
+      const walker=document.createTreeWalker(original,NodeFilter.SHOW_TEXT);const nodes=[];let offset=0,node;
+      while ((node=walker.nextNode())) {nodes.push({node,start:offset,end:offset+node.length});offset+=node.length;}
+      for (const item of nodes) {
+        const cuts=new Set([0,item.node.length]);
+        for (const part of intervals) if(part.start<item.end && part.end>item.start){cuts.add(Math.max(0,part.start-item.start));cuts.add(Math.min(item.node.length,part.end-item.start));}
+        const points=[...cuts].sort((a,b)=>a-b);if(points.length===2 && !intervals.some(part=>part.start<=item.start && part.end>=item.end)) continue;
+        const fragment=document.createDocumentFragment();
+        for(let i=0;i<points.length-1;i++) {
+          const start=points[i],end=points[i+1];const value=item.node.data.slice(start,end);
+          if(intervals.some(part=>part.start<=item.start+start && part.end>=item.start+end)){const mark=document.createElement('mark');mark.textContent=value;fragment.append(mark);}else fragment.append(document.createTextNode(value));
+        }
+        item.node.replaceWith(fragment);
+      }
+    }
+  }
+  function rememberEvidence(entry) {
+    if (!sceneEvidence.some(saved=>sceneEvidenceKey(saved)===sceneEvidenceKey(entry))) {sceneEvidence.push(entry);persistWorkshop();}
+  }
+  function adoptEvidence(entry) {
+    if (!build.length) return;
+    rememberEvidence(entry);
+    const target=document.querySelector('#sceneEvidenceTarget').value;
+    const input=target==='reading' ? montageReadingInput : montageEvidenceInput;
+    const citation=sceneEvidenceCitation(entry);
+    input.value+=(input.value.trim() ? '\n\n' : '')+citation+'\n';
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    renderEvidence();updateSelectionControls();
+    evidenceStatus.textContent=`Beleg mit Quelle in «${target==='reading'?'Meine Deutung':'Textbelege und Begründung'}» übernommen. Ergänze dort, was die Stelle für deine Deutung zeigt.`;
+  }
+  function renderEvidence() {
+    highlightEvidence();
+    const list=document.querySelector('#savedSceneEvidence');list.replaceChildren();
+    const entries=sceneEvidence.filter(entry=>entry.card===current && entry.variant===Number(variant.value));
+    if(!entries.length){const empty=document.createElement('p');empty.textContent='Für diesen Arbeitsstand hast du noch keine Textstelle markiert.';list.append(empty);}
+    for(const entry of entries){
+      const item=document.createElement('article');const quote=document.createElement('blockquote');quote.textContent=entry.quote;
+      const source=document.createElement('p');source.textContent=[...new Set(entry.parts.map(part=>part.ref))].join(' / ')+' · MBA 7.2, S. '+[...new Set(entry.parts.map(part=>part.page))].join(', ');
+      const use=document.createElement('button');use.type='button';use.textContent='Als Beleg übernehmen';use.disabled=!build.length;use.addEventListener('click',()=>adoptEvidence(entry));
+      const remove=document.createElement('button');remove.type='button';remove.textContent='Markierung entfernen';remove.addEventListener('click',()=>{sceneEvidence=sceneEvidence.filter(saved=>sceneEvidenceKey(saved)!==sceneEvidenceKey(entry));persistWorkshop();renderEvidence();updateSelectionControls();evidenceStatus.textContent='Markierung entfernt. Bereits übernommene Zitate bleiben in deiner Deutung erhalten.';});
+      item.append(quote,source,use,remove);list.append(item);
+    }
+  }
+  document.addEventListener('selectionchange',captureSelection);
+  markSelection.addEventListener('click',()=>{if(!selectedEvidence)return;rememberEvidence(selectedEvidence);renderEvidence();updateSelectionControls();evidenceStatus.textContent='Textstelle markiert und gespeichert.';});
+  useSelection.addEventListener('click',()=>{if(selectedEvidence)adoptEvidence(selectedEvidence);});
+  document.addEventListener('sceneevidencerestore',()=>{selectedEvidence=null;if(dialog.open){renderEvidence();updateSelectionControls();}});
   function choose(id) {
     const scene = sceneById(Number(id));
     if (!scene || !data.cards[scene.id]) return;
@@ -76,7 +162,7 @@
   variant.addEventListener('change',showText);
   previous.addEventListener('click',() => {const index=order.indexOf(current);if(index>0)choose(order[index-1]);});
   next.addEventListener('click',() => {const index=order.indexOf(current);if(index>=0&&index<order.length-1)choose(order[index+1]);});
-  add.addEventListener('click',() => {addScene(current);updateNavigation();});
+  add.addEventListener('click',() => {addScene(current);updateNavigation();renderEvidence();updateSelectionControls();});
   document.querySelector('#closeSceneReader').addEventListener('click',() => dialog.close());
   dialog.addEventListener('close',() => {
     const target = opener?.isConnected ? opener : document.querySelector(`[data-read-scene="${current}"]`);

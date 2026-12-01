@@ -55,7 +55,7 @@ test('backup validation preserves arguments by order and accepts older backups w
 test('portfolio exports the learners own arguments for current and saved orders, never hidden suggestions',async()=>{
   const f=fixture();let exported='';
   Object.assign(f.context,{
-    journalKeys:[],journalLabels:{},journal:{},notesInput:{value:'Regieidee'},
+    sceneEvidence:[{quote:'Markierter Quellentext'}],sceneEvidenceCitation:entry=>'MARKIERUNG: '+entry.quote,journalKeys:[],journalLabels:{},journal:{},notesInput:{value:'Regieidee'},
     versions:{A:{scenes:[2,1],question:'Frage A',notes:'A'},B:{scenes:[1,2],question:'Frage B',notes:'B'}},
     transitionNotes:{},message:()=>{},downloadFile:(_name,text)=>{exported=text;},
     montageArguments:{'[1,2]':{reading:'Eigene Lesart B',evidence:'Beleg B',revision:'Einwand B'},'[2,1]':{reading:'Eigene Lesart A',evidence:'Beleg A',revision:'Einwand A'}},
@@ -66,5 +66,5 @@ test('portfolio exports the learners own arguments for current and saved orders,
   vm.runInContext(comparison+'\n'+workshop.slice(workshop.indexOf('function transitionLabel('),workshop.indexOf('function renderTransition('))+'\n'+workshop.slice(workshop.indexOf('function exportPortfolio(){'),workshop.indexOf("document.querySelector('#journalExportBtn')")),f.context);
   f.context.exportPortfolio();
   for(const text of ['Eigene Lesart A','Eigene Lesart B','Beleg A','Beleg B','Einwand A','Einwand B'])assert.ok(exported.includes(text),text);
-  assert.ok(!exported.includes('Automatischer Vorschlag'));assert.equal(f.generated(),0);
+  assert.ok(exported.includes('MARKIERUNG: Markierter Quellentext'));assert.ok(!exported.includes('Automatischer Vorschlag'));assert.equal(f.generated(),0);
 });
