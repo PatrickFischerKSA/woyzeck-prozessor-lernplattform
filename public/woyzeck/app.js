@@ -224,8 +224,8 @@ const scenes = [
     title: "Es kommen Leute",
     place: "Nähe des Tatorts",
     phase: "Nachhall",
-    figures: ["Leute", "Woyzeck"],
-    summary: "Menschen hören oder ahnen etwas. Woyzeck versucht, sich aus der Situation zu lösen.",
+    figures: ["Leute"],
+    summary: "Zwei Menschen hören einen Schrei und überlegen, was sie gehört haben. Sie gehen dem Geräusch nach.",
     function: "Der Mord wird sozial wahrnehmbar; die Tat tritt aus der Zweierbeziehung heraus.",
     stage: "Stimmen und Annäherung statt eindeutiger Aufklärung.",
     motifs: ["Volk", "Gerücht", "Gewalt", "Flucht"]
@@ -582,6 +582,10 @@ function renderCards() {
     card.querySelector("h3").textContent = scene.title;
     card.querySelector(".scene-place").textContent = scene.place;
     card.querySelector(".scene-summary").textContent = scene.summary;
+    const readButton = card.querySelector('.read-scene-btn');
+    readButton.dataset.readScene = scene.id;
+    readButton.setAttribute('aria-label',`Originaltext lesen: ${scene.title} (Karte ${scene.id})`);
+    readButton.addEventListener('click',() => window.openSceneReader(scene.id, 'material'));
     card.querySelector(".scene-figures").textContent = scene.figures.join(", ");
     card.querySelector(".scene-function").textContent = scene.function;
     card.querySelector(".scene-stage").textContent = scene.stage;
@@ -810,6 +814,12 @@ function renderBuild() {
       </div>
     `;
     const [upBtn, downBtn, removeBtn] = item.querySelectorAll("button");
+    const readButton = document.createElement('button');
+    readButton.type = 'button'; readButton.className = 'read-scene-from-build';
+    readButton.dataset.readScene = scene.id; readButton.textContent = 'Originaltext lesen';
+    readButton.setAttribute('aria-label',`Originaltext lesen: ${scene.title} (Karte ${scene.id})`);
+    readButton.addEventListener('click',() => window.openSceneReader(scene.id, 'fassung'));
+    item.querySelector('div').append(readButton);
     upBtn.disabled = index === 0;
     downBtn.disabled = index === build.length - 1;
     upBtn.textContent = "Höher";
