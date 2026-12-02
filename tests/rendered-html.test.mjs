@@ -14,12 +14,13 @@ test('Pages export contains the working learning application and its scripts',as
   for(const id of ['inquiryInput','saveABtn','saveBBtn','versionComparison','restoreInput','manuscriptViewport','manuscriptImage','manuscriptZoom','montageReadingInput','montageEvidenceInput','montageRevisionInput','montageSuggestions','revealMontageBtn'])assert.ok(ids.includes(id),`Missing learning control ${id}`);
   assert.doesNotMatch(html,/codex-preview/);
   const videos=[...html.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)];
-  assert.equal(videos.length,4,'Three fish films and the grave film are embedded');
+  assert.equal(videos.length,5,'The introductory trailer, three fish films and the grave film are embedded');
   for(const [,attrs,body] of videos){
     assert.match(attrs,/\bcontrols\b/,'Learners control playback');
     assert.match(attrs,/aria-label=/,'Every film has an accessible name');
     assert.doesNotMatch(attrs,/\bautoplay\b/,'Films start only on request');
-    assert.match(body,/https:\/\/www\.zurichstories\.org\/georgbPatrickFischer\/assets\//,'Original films remain on Zurichstories');
+    if (attrs.includes('introTrailer')) assert.match(body,/https:\/\/www\.dropbox\.com\/scl\/fi\/.*raw=1/,'The supplied trailer is embedded from Dropbox');
+    else assert.match(body,/https:\/\/www\.zurichstories\.org\/georgbPatrickFischer\/assets\//,'Original films remain on Zurichstories');
   }
 });
 

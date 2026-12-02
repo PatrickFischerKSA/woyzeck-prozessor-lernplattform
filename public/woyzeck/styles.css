@@ -108,3 +108,6 @@
 @media print{.material-dialog{display:none!important}}
 .material-dialog #materialDialogContent{overflow:auto;overscroll-behavior:contain}.material-dialog .library{height:auto;min-height:100%}.material-dialog .card-grid{flex:none;overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr))}.material-dialog .library>.storage-note{max-width:85ch}
 @media(max-width:650px){.material-dialog .card-grid{grid-template-columns:1fr}}
+.intro-trailer{background:#e8eee9;border-top:4px solid var(--green);padding:30px;margin-bottom:38px}.intro-trailer h2,.closing-film h2{font:400 clamp(1.8rem,3vw,2.6rem)/1.2 Georgia,serif;margin:10px 0 18px}.intro-trailer>p{max-width:78ch}.intro-trailer figure{margin:24px 0 18px}.intro-trailer video{display:block;width:100%;aspect-ratio:16/9;max-height:65vh;object-fit:contain;background:#18221e;border-radius:4px}.intro-trailer figcaption{margin-top:10px;font-size:.875rem}.closing-film{border-top:4px solid var(--accent);padding:28px;background:white;margin-top:36px}.closing-film .storage-note{margin-bottom:0;max-width:75ch}
+@media(max-width:650px){.intro-trailer,.closing-film{padding:20px}.intro-trailer video{max-height:none}}
+@media print{.intro-trailer video{display:none}}

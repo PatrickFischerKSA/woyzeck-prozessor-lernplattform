@@ -35,7 +35,7 @@ function persistWorkshop() {
 }
 function showView(event) {
   const hash = location.hash.slice(1);
-  const aliases = {material:'werkstatt',montage:'werkstatt',textlabor:'perspektiven',opfer:'perspektiven',vergleich:'perspektiven',figuren:'perspektiven'};
+  const aliases = {introTitle:'auftakt',material:'werkstatt',montage:'werkstatt',textlabor:'perspektiven',opfer:'perspektiven',vergleich:'perspektiven',figuren:'perspektiven'};
   const views = [...document.querySelectorAll('.view')];
   const selected = aliases[hash] || (views.some(view => view.id === hash) ? hash : 'auftakt');
   const active = views.find(view => view.id === selected);
