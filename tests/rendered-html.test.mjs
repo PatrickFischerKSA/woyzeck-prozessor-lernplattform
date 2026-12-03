@@ -11,7 +11,7 @@ test('Pages export contains the working learning application and its scripts',as
   assert.equal(new Set(ids).size,ids.length,'All anchor and control IDs must be unique');
   for(const match of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(match[1]),`Missing anchor ${match[1]}`);
   for(const match of html.matchAll(/(?:src|href|poster)="([^"#]+\.(?:js|css|jpg))(?:\?[^"\s]*)?"/g))if(!/^https?:/.test(match[1]))await access(new URL(`woyzeck/${match[1]}`,root));
-  for(const id of ['inquiryInput','saveABtn','saveBBtn','versionComparison','restoreInput','manuscriptViewport','manuscriptImage','manuscriptZoom','montageReadingInput','montageEvidenceInput','montageRevisionInput','montageSuggestions','revealMontageBtn'])assert.ok(ids.includes(id),`Missing learning control ${id}`);
+  for(const id of ['guidedReadingText','readingStationPicker','guidedReadingTasks','guidedPdfDialog','guidedMontageQuestion','inquiryInput','saveABtn','saveBBtn','versionComparison','restoreInput','manuscriptViewport','manuscriptImage','manuscriptZoom','montageReadingInput','montageEvidenceInput','montageRevisionInput','montageSuggestions','revealMontageBtn'])assert.ok(ids.includes(id),`Missing learning control ${id}`);
   assert.doesNotMatch(html,/codex-preview/);
   const videos=[...html.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)];
   assert.equal(videos.length,5,'The introductory trailer, three fish films and the grave film are embedded');
@@ -41,7 +41,9 @@ test('learning menu opens independent units instead of nested chapters',async()=
   }
   assert.equal(stack.length,0);
   const menu=[...html.matchAll(/data-view="([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(views.length,13);
+  assert.equal(views.length,14);
+  assert.ok(views.indexOf('lekture')<views.indexOf('leseprobe'),'Guided reading precedes every montage task');
+  await access(new URL('woyzeck/assets/woyzeck-lesefassung.pdf',root));
   assert.deepEqual(menu,views,'Every unit appears once in the menu and in learning order');
   assert.equal([...html.matchAll(/class="unit-pagination"/g)].length,views.length,'Every unit offers a next step');
   assert.ok(html.indexOf('id="forschungsfilme"')<html.indexOf('class="fish-cinema"'),'Fish films belong to their own unit');

@@ -1,6 +1,12 @@
 /* Learning artefacts remain local. No server, generated scoring or automatic approval. */
 const journalKeys = ['question', 'hypothesis', 'entryObservation', 'historicalCaseObservation', 'peasObservation', 'manuscriptObservation', 'manuscriptLieblingReading', 'manuscriptLieblingHypothesis', 'manuscriptLieblingRevision', 'manuscriptIstReading', 'manuscriptIstHypothesis', 'manuscriptIstRevision', 'manuscriptDialogReading', 'manuscriptDialogHypothesis', 'manuscriptDialogRevision', 'evidence', 'reading', 'counter', 'peer', 'revision'];
 const journalLabels = {question:'Frage an den Text',hypothesis:'Erste Vermutung',entryObservation:'Beobachtungen zur Leseprobe',historicalCaseObservation:'Quellenvergleich: historischer Woyzeck und Dramenfigur',peasObservation:'Erbsendiät: Deutung, Belege und Montage',manuscriptObservation:'Beobachtungen an der Originalhandschrift','manuscriptLieblingReading':'Textspur A: Entzifferungsversuch','manuscriptLieblingHypothesis':'Textspur A: Vermutung zur Überarbeitung','manuscriptLieblingRevision':'Textspur A: Vergleich nach dem Aufdecken','manuscriptIstReading':'Textspur B: Entzifferungsversuch','manuscriptIstHypothesis':'Textspur B: Vermutung zur Überarbeitung','manuscriptIstRevision':'Textspur B: Vergleich nach dem Aufdecken','manuscriptDialogReading':'Textspur C: Entzifferungsversuch','manuscriptDialogHypothesis':'Textspur C: Vermutung zur Überarbeitung','manuscriptDialogRevision':'Textspur C: Vergleich nach dem Aufdecken',evidence:'Beobachtung am Text',reading:'Meine Deutung',counter:'Gegenbeleg / andere Lesart',peer:'Rückmeldung aus dem Gespräch',revision:'Was ich jetzt anders sehe'};
+for (const [index,station] of guidedReadingStations.entries()) {
+  for (const [field,label] of [['evidence','Beobachtung und Textbeleg'],['reading','Eigene Deutung'],['counter','Gegenprobe und offene Frage']]) {
+    const key=`guided${station.id}${field}`;journalKeys.push(key);journalLabels[key]=`Lektüre ${index+1}: ${station.title} · ${label}`;
+  }
+}
+journalKeys.push('guidedMontageQuestion');journalLabels.guidedMontageQuestion='Aus der Lektüre: meine Frage für die Montage';
 function cleanJournal(value) {
   return Object.fromEntries(journalKeys.map(key => [key, typeof value?.[key] === 'string' ? value[key] : '']));
 }
