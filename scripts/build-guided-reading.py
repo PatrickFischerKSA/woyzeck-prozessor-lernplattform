@@ -25,7 +25,7 @@ with pdfplumber.open(sys.argv[1]) as pdf:
      prefix=prefix.strip();rest=text[len(prefix):]
      if rest and not rest[0].isspace() and rest[0] not in ',.;:!?':rest=' '+rest
      value='<strong>'+html.escape(prefix)+'</strong>'+html.escape(rest)
-   kind='italic' if chars and all('Italic' in c['fontname'] for c in chars) else ('verse' if min(c['x0'] for c in chars)>88 else 'normal')
+   kind='editorial' if re.match(r'^\[(ergänzt|Ein bis|Etwa)',text,re.I) else 'italic' if chars and all('Italic' in c['fontname'] for c in chars) else ('verse' if min(c['x0'] for c in chars)>88 else 'normal')
    segment=segments[-1]
    if segment.get('_kind')==kind and kind!='verse' and not prefix and not text.startswith('['):
     segment['html']=segment['html'][:-4]+' '+value+'</p>'

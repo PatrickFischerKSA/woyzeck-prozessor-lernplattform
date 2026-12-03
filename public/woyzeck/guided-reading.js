@@ -58,6 +58,7 @@ const guidedReadingStations = [
     try{localStorage.setItem('woyzeckReadingStation',JSON.stringify(current));}catch{}
     picker.value=current;
     tasks.querySelectorAll('.reading-station').forEach((article,index)=>article.hidden=index!==current);
+    window.WoyzeckAudio?.stopAll(pdf);
     pdf.replaceChildren();
     const bounds=station.scenes.match(/^(\d+)(?:–(\d+))?/);const from=Number(bounds[1]),to=Number(bounds[2]||bounds[1]);
     for(let number=from;number<=to;number++) {
@@ -66,6 +67,7 @@ const guidedReadingStations = [
         const label=document.createElement('p');label.className='guided-source-page';label.textContent=`PDF-Seite ${segment.page}`;
         const body=document.createElement('div');body.innerHTML=segment.html;scene.append(label,body);
       }
+      window.WoyzeckAudio?.attach(scene,number);
       pdf.append(scene);
     }
     pdf.scrollTop=0;

@@ -32,7 +32,9 @@
   function showText() {
     const card = data.cards[current];
     const selected = card.variants[Number(variant.value) || 0];
+    window.WoyzeckAudio?.stopAll(text);
     text.replaceChildren();
+    if(window.WoyzeckAudio)text.append(window.WoyzeckAudio.forCard(current));
     for (const ref of selected.refs) {
       const source = data.sources[ref];
       const section = document.createElement('section');section.className = 'reader-source-scene';
@@ -165,6 +167,7 @@
   add.addEventListener('click',() => {addScene(current);updateNavigation();renderEvidence();updateSelectionControls();});
   document.querySelector('#closeSceneReader').addEventListener('click',() => dialog.close());
   dialog.addEventListener('close',() => {
+    window.WoyzeckAudio?.stopAll(dialog);
     const target = opener?.isConnected ? opener : document.querySelector(`[data-read-scene="${current}"]`);
     target?.focus({preventScroll:true});
   });

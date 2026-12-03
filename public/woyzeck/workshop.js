@@ -47,7 +47,7 @@ function showView(event) {
   const active = views.find(view => view.id === selected);
   views.forEach(view => {
     view.hidden = view !== active;
-    if (view.hidden) view.querySelectorAll('video').forEach(video => video.pause());
+    if (view.hidden) view.querySelectorAll('video,audio').forEach(media => media.pause());
   });
   document.querySelectorAll('[data-view]').forEach(link => {
     if(link.dataset.view === selected) link.setAttribute('aria-current','page');

@@ -1,0 +1,276 @@
+{
+  "sourceDuration": 3210.04263,
+  "method": "Szenenansagen mit lokalem Sprachabgleich identifiziert; Schnittpunkte in den zugehörigen Sprechpausen. Vorbemerkung und Abspann sind nicht Teil der Szenenausschnitte.",
+  "scenes": [
+    {
+      "pdfScene": 1,
+      "start": 41.543,
+      "end": 142.692,
+      "pauseBefore": [
+        40.925,
+        42.162
+      ],
+      "spokenHeading": "Erste Szene"
+    },
+    {
+      "pdfScene": 2,
+      "start": 142.692,
+      "end": 304.881,
+      "pauseBefore": [
+        141.897,
+        143.488
+      ],
+      "spokenHeading": "Zweite Szene"
+    },
+    {
+      "pdfScene": 3,
+      "start": 304.881,
+      "end": 582.194,
+      "pauseBefore": [
+        304.306,
+        305.456
+      ],
+      "spokenHeading": "Dritte Szene"
+    },
+    {
+      "pdfScene": 4,
+      "start": 582.194,
+      "end": 733.576,
+      "pauseBefore": [
+        581.485,
+        582.904
+      ],
+      "spokenHeading": "Vierte Szene"
+    },
+    {
+      "pdfScene": 5,
+      "start": 733.576,
+      "end": 1009.373,
+      "pauseBefore": [
+        732.918,
+        734.233
+      ],
+      "spokenHeading": "Fünfte Szene"
+    },
+    {
+      "pdfScene": 6,
+      "start": 1009.373,
+      "end": 1069.095,
+      "pauseBefore": [
+        1009.11,
+        1009.636
+      ],
+      "spokenHeading": "Sechste Szene, Marie Tambour-Major, Tambour-Major, Marie, Marie ihn ansehend mit Ausdruck"
+    },
+    {
+      "pdfScene": 7,
+      "start": 1069.095,
+      "end": 1144.785,
+      "pauseBefore": [
+        1068.369,
+        1069.82
+      ],
+      "spokenHeading": "Siebte Szene, Marie Wojcek"
+    },
+    {
+      "pdfScene": 8,
+      "start": 1144.785,
+      "end": 1387.442,
+      "pauseBefore": [
+        1144.171,
+        1145.398
+      ],
+      "spokenHeading": "Achte Sehne"
+    },
+    {
+      "pdfScene": 9,
+      "start": 1387.442,
+      "end": 1754.52,
+      "pauseBefore": [
+        1386.664,
+        1388.221
+      ],
+      "spokenHeading": "Neunte Szene"
+    },
+    {
+      "pdfScene": 10,
+      "start": 1754.52,
+      "end": 1934.503,
+      "pauseBefore": [
+        1753.705,
+        1755.335
+      ],
+      "spokenHeading": "Zehnte Szene"
+    },
+    {
+      "pdfScene": 11,
+      "start": 1934.503,
+      "end": 2012.66,
+      "pauseBefore": [
+        1933.87,
+        1935.137
+      ],
+      "spokenHeading": "Elfte Szene, die Wachtstube"
+    },
+    {
+      "pdfScene": 12,
+      "start": 2012.66,
+      "end": 2188.6,
+      "pauseBefore": [
+        2012.161,
+        2013.159
+      ],
+      "spokenHeading": "Zwölfte Szene"
+    },
+    {
+      "pdfScene": 13,
+      "start": 2188.6,
+      "end": 2231.046,
+      "pauseBefore": [
+        2187.966,
+        2189.233
+      ],
+      "spokenHeading": "13"
+    },
+    {
+      "pdfScene": 14,
+      "start": 2231.046,
+      "end": 2270.967,
+      "pauseBefore": [
+        2230.294,
+        2231.801
+      ],
+      "spokenHeading": "14"
+    },
+    {
+      "pdfScene": 15,
+      "start": 2270.967,
+      "end": 2340.77,
+      "pauseBefore": [
+        2270.306,
+        2271.628
+      ],
+      "spokenHeading": "15"
+    },
+    {
+      "pdfScene": 16,
+      "start": 2340.77,
+      "end": 2395.684,
+      "pauseBefore": [
+        2340.028,
+        2341.512
+      ],
+      "spokenHeading": "16"
+    },
+    {
+      "pdfScene": 17,
+      "start": 2395.684,
+      "end": 2491.873,
+      "pauseBefore": [
+        2395.015,
+        2396.353
+      ],
+      "spokenHeading": "17"
+    },
+    {
+      "pdfScene": 18,
+      "start": 2491.873,
+      "end": 2578.909,
+      "pauseBefore": [
+        2491.144,
+        2492.602
+      ],
+      "spokenHeading": "18"
+    },
+    {
+      "pdfScene": 19,
+      "start": 2578.909,
+      "end": 2708.88,
+      "pauseBefore": [
+        2578.304,
+        2579.513
+      ],
+      "spokenHeading": "19"
+    },
+    {
+      "pdfScene": 20,
+      "start": 2708.88,
+      "end": 2810.034,
+      "pauseBefore": [
+        2708.083,
+        2709.678
+      ],
+      "spokenHeading": "20"
+    },
+    {
+      "pdfScene": 21,
+      "start": 2810.034,
+      "end": 2850.403,
+      "pauseBefore": [
+        2809.488,
+        2810.581
+      ],
+      "spokenHeading": "21"
+    },
+    {
+      "pdfScene": 22,
+      "start": 2850.403,
+      "end": 2990.289,
+      "pauseBefore": [
+        2849.909,
+        2850.896
+      ],
+      "spokenHeading": "22"
+    },
+    {
+      "pdfScene": 23,
+      "start": 2990.289,
+      "end": 3013.115,
+      "pauseBefore": [
+        2990.016,
+        2990.561
+      ],
+      "spokenHeading": "23"
+    },
+    {
+      "pdfScene": 24,
+      "start": 3013.115,
+      "end": 3075.587,
+      "pauseBefore": [
+        3012.511,
+        3013.719
+      ],
+      "spokenHeading": "24"
+    },
+    {
+      "pdfScene": 25,
+      "start": 3075.587,
+      "end": 3119.472,
+      "pauseBefore": [
+        3074.927,
+        3076.247
+      ],
+      "spokenHeading": "25"
+    },
+    {
+      "pdfScene": 26,
+      "start": 3119.472,
+      "end": 3144.801,
+      "pauseBefore": [
+        3118.593,
+        3120.352
+      ],
+      "spokenHeading": "26"
+    },
+    {
+      "pdfScene": 27,
+      "start": 3144.801,
+      "end": 3205.828,
+      "pauseBefore": [
+        3143.871,
+        3145.731
+      ],
+      "spokenHeading": "27"
+    }
+  ]
+}
