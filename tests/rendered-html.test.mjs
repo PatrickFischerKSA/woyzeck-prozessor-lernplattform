@@ -35,16 +35,24 @@ test('learning menu opens independent units instead of nested chapters',async()=
     if(/\bclass="[^"]*\bview\b/.test(tag)){
       assert.equal(stack.length,0,`Unit ${id} must not be nested in another chapter`);
       views.push(id);
-      assert.equal(/\bhidden\b/.test(tag),id!=='auftakt','Only the first unit is initially visible');
+      assert.equal(/\bhidden\b/.test(tag),id!=='trailer','Only the first unit is initially visible');
     }
     stack.push(id);
   }
   assert.equal(stack.length,0);
   const menu=[...html.matchAll(/data-view="([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(views.length,14);
+  assert.equal(views.length,15);
+  assert.deepEqual(views.slice(0,6),['trailer','lekture','handschrift','leseprobe','werkstatt','historischer-fall']);
+  assert.deepEqual(views.slice(-3),['fischpraeparate','forschungsfilme','erbsendiaet']);
   assert.ok(views.indexOf('lekture')<views.indexOf('leseprobe'),'Guided reading precedes every montage task');
   await access(new URL('woyzeck/assets/woyzeck-lesefassung.pdf',root));
   assert.deepEqual(menu,views,'Every unit appears once in the menu and in learning order');
   assert.equal([...html.matchAll(/class="unit-pagination"/g)].length,views.length,'Every unit offers a next step');
+  const pagers=[...html.matchAll(/<nav class="unit-pagination"[^>]*>([\s\S]*?)<\/nav>/g)];
+  pagers.forEach((pager,index)=>{
+    assert.match(pager[1],new RegExp(`class="next-unit" href="#${views[index+1]||'trailer'}"`),'Next links follow the menu order');
+    if(index)assert.match(pager[1],new RegExp(`href="#${views[index-1]}"`),'Previous links follow the menu order');
+  });
+  assert.ok(html.lastIndexOf('class="closing-film"')>html.indexOf('id="erbsendiaet"'),'The closing film remains after the research section');
   assert.ok(html.indexOf('id="forschungsfilme"')<html.indexOf('class="fish-cinema"'),'Fish films belong to their own unit');
 });
