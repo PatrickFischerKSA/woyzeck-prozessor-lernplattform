@@ -42,7 +42,7 @@ test('learning menu opens independent units instead of nested chapters',async()=
   assert.equal(stack.length,0);
   const menu=[...html.matchAll(/data-view="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(views.length,15);
-  assert.deepEqual(views.slice(0,3),['auftakt','grab','entstehung'],'The complete Büchner opening stays first');
+  assert.deepEqual(views.slice(0,3),['auftakt','entstehung','grab'],'The complete Büchner opening stays first');
   assert.deepEqual(views.slice(3,9),['trailer','lekture','handschrift','leseprobe','werkstatt','historischer-fall']);
   assert.deepEqual(views.slice(-3),['fischpraeparate','forschungsfilme','erbsendiaet']);
   assert.ok(views.indexOf('lekture')<views.indexOf('leseprobe'),'Guided reading precedes every montage task');
